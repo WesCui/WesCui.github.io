@@ -1,12 +1,12 @@
-# Main navigation
+# 主导航
 main:
-  - title: "Home"
+  - title: "首页"
     url: /
-  - title: "Publications"
+  - title: "论文发表"
     url: /publications/
-  - title: "Projects"
+  - title: "项目"
     url: /portfolio/
-  - title: "Blog"
+  - title: "博客"
     url: /year-archive/
-  - title: "CV"
+  - title: "简历"
     url: /cv/

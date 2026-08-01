@@ -1,39 +1,21 @@
 ---
 permalink: /terms/
-title: "Terms and Privacy Policy"
-modified: 2016-06-06
+title: "隐私说明"
+modified: 2026-08-01
 ---
 
-{% include base_path %}
-{% include toc %}
+## 隐私说明
 
-## Privacy Policy
+我重视每位访问者的隐私。本网站主要用于展示个人经历、项目、论文与技术文章，不会主动收集或出售访问者的个人信息。
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+### 日志信息
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+网站托管服务可能会出于安全与运行维护目的记录必要的访问日志，例如 IP 地址、浏览器类型、访问时间、来源页面和基本访问统计。这些信息通常不会与可识别个人身份的数据关联。
 
-### Log Files
+### Cookie
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+本站自身不使用 Cookie 建立用户画像。若页面中嵌入第三方服务，相关服务可能依据其隐私政策使用 Cookie；你可以通过浏览器设置管理或禁用 Cookie。
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+### 联系方式
 
-All of this information is not linked to anything that is personally identifiable.
-
-### Cookies and Web Beacons
-
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
-
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
-
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
-
-#### Google Analytics
-
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+如对本站的隐私处理方式有疑问，可发送邮件至 [wescui@mail.nwpu.edu.cn](mailto:wescui@mail.nwpu.edu.cn)。

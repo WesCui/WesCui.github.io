@@ -1,6 +1,7 @@
 ---
 permalink: /non-menu-page/
-title: "Page not in menu"
+published: false
+title: "未加入导航的页面"
 author_profile: true
 redirect_from: 
   - "/nmp/"

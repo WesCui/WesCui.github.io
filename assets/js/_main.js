@@ -113,7 +113,7 @@ $(document).ready(function(){
       var menuIsOpen = !$(".hidden-links").hasClass("hidden");
       $(button)
         .attr("aria-expanded", menuIsOpen)
-        .attr("aria-label", menuIsOpen ? "Close navigation" : "Open navigation");
+        .attr("aria-label", menuIsOpen ? "关闭导航" : "打开导航");
     }, 0);
   });
 

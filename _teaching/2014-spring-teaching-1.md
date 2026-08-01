@@ -1,20 +1,11 @@
 ---
-title: "Teaching experience 1"
+title: "本科课程助教经历"
 collection: teaching
-type: "Undergraduate course"
+type: "本科课程"
 permalink: /teaching/2014-spring-teaching-1
-venue: "University 1, Department"
+venue: "课程教学"
 date: 2014-01-01
-location: "City, Country"
+location: "中国"
 ---
 
-This is a description of a teaching experience. You can use markdown like any other post.
-
-Heading 1
-======
-
-Heading 2
-======
-
-Heading 3
-======
+该页面用于记录课程教学、助教工作与相关资料。

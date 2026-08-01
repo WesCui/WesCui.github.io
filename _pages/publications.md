@@ -1,12 +1,12 @@
 ---
 layout: archive
-title: "Publications"
+title: "论文发表"
 permalink: /publications/
 author_profile: true
 ---
 
 {% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+  <div class="wordwrap">你也可以在 <a href="{{site.author.googlescholar}}">Google Scholar 个人主页</a>查看我的论文。</div>
 {% endif %}
 
 {% include base_path %}

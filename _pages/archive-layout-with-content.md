@@ -1,5 +1,6 @@
 ---
-title: "Archive Layout with Content"
+title: "内容归档"
+published: false
 layout: archive
 permalink: /archive-layout-with-content/
 ---
