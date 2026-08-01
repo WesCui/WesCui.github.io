@@ -96,4 +96,69 @@ $(document).ready(function(){
     midClick: true // allow opening popup on middle mouse click. Always set it to true if you don't provide alternative source.
   });
 
+
+  // Active navigation state
+  var currentPath = window.location.pathname.replace("/index.html", "/");
+  $(".greedy-nav a").each(function() {
+    var linkPath = this.pathname.replace("/index.html", "/");
+    if (linkPath === currentPath) {
+      $(this).attr("aria-current", "page");
+    }
+  });
+
+  // Keep expandable controls understandable to assistive technology
+  $(".greedy-nav > button").on("click", function() {
+    var button = this;
+    window.setTimeout(function() {
+      var menuIsOpen = !$(".hidden-links").hasClass("hidden");
+      $(button)
+        .attr("aria-expanded", menuIsOpen)
+        .attr("aria-label", menuIsOpen ? "Close navigation" : "Open navigation");
+    }, 0);
+  });
+
+  $(".author__urls-wrapper > button").on("click", function() {
+    $(this).attr("aria-expanded", $(this).hasClass("open"));
+  });
+
+  // Reveal content as it enters the viewport, with a no-motion fallback
+  var revealItems = document.querySelectorAll("[data-reveal]");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(function(item) { item.classList.add("is-visible"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+    revealItems.forEach(function(item) { revealObserver.observe(item); });
+  }
+
+  // Let the hero glow respond subtly to pointer movement
+  var hero = document.querySelector("[data-tilt]");
+  if (hero && !reduceMotion) {
+    hero.addEventListener("pointermove", function(event) {
+      var bounds = hero.getBoundingClientRect();
+      hero.style.setProperty("--pointer-x", ((event.clientX - bounds.left) / bounds.width * 100) + "%");
+      hero.style.setProperty("--pointer-y", ((event.clientY - bounds.top) / bounds.height * 100) + "%");
+    });
+  }
+
+  // Compact back-to-top control for long publication and article pages
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    var updateBackToTop = function() {
+      backToTop.classList.toggle("is-visible", window.scrollY > 520);
+    };
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTop.addEventListener("click", function() {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 });
