@@ -39,3 +39,24 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
+
+/* Professional homepage and project highlights */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 1.75rem;
+}
+.achievement-card {
+  border: 1px solid rgba(20, 44, 90, 0.14);
+  border-radius: 12px;
+  padding: 1rem;
+  background: linear-gradient(145deg, rgba(26, 54, 104, 0.055), rgba(255, 255, 255, 0.9));
+  box-shadow: 0 8px 24px rgba(20, 44, 90, 0.06);
+}
+.achievement-card strong { display: block; margin: 0.22rem 0 0.5rem; color: #142c5a; font-size: 1.02rem; }
+.achievement-card p { margin: 0; font-size: 0.86rem; line-height: 1.55; }
+.achievement-kicker { color: #3568a8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+.tech-tags span { border-radius: 999px; padding: 0.25rem 0.65rem; background: #eef3f9; color: #234b7d; font-size: 0.78rem; font-weight: 600; }
+@media (max-width: 820px) { .achievement-grid { grid-template-columns: 1fr; } }

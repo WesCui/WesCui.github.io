@@ -8,10 +8,10 @@
 
 # Basic Site Settings
 locale                   : "zh-CN"
-title                    : "WesCui / Blog Site"
+title                    : "Wenshuai Cui | Backend & AI Systems"
 title_separator          : "-"
-name                     : &name "WesCui"
-description              : &description "personal description"
+name                     : &name "Wenshuai Cui"
+description              : &description "Backend engineer and researcher in distributed AI-agent systems and secure UAV communications."
 url                      : https://wescui.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "WesCui/WesCui.github.io"
@@ -22,10 +22,10 @@ repository               : "WesCui/WesCui.github.io"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             : "WesCui"
+  name             : "Wenshuai Cui"
   pronouns         : # example: "she/her"  
-  bio              : "This is my profile blog"
-  location         : "XIAN，China"
+  bio              : "Backend & AI Agent Engineer · M.S. Student at NWPU"
+  location         : "Xi'an, China"
   employer         : "Northwestern Polytechnical University"
   uri              : # URL
   email            : "wescui@mail.nwpu.edu.cn" 
