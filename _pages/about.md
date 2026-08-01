@@ -39,8 +39,8 @@ redirect_from:
   <div class="achievement-grid">
     <article class="achievement-card" data-reveal>
       <div class="achievement-card__top"><span class="achievement-kicker">工程实践</span><span class="achievement-index">01</span></div>
-      <strong>生产级 AI 智能体基础设施</strong>
-      <p>在腾讯后端开发实习期间，参与工作流编排、人工介入恢复、配置驱动的智能体组装，以及可靠的跨系统交付能力建设。</p>
+      <strong>复杂工作流与智能体基础设施</strong>
+      <p>参与营销活动多智能体平台与活动内容治理链路建设，覆盖分层编排、人机协同、长任务恢复、增量同步和跨系统一致性。</p>
     </article>
     <article class="achievement-card" data-reveal>
       <div class="achievement-card__top"><span class="achievement-kicker">科研成果</span><span class="achievement-index">02</span></div>
@@ -67,7 +67,7 @@ redirect_from:
     </article>
     <article class="expertise-row" data-reveal>
       <span class="expertise-row__number">02</span>
-      <div><h3>AI 智能体工程</h3><p>多智能体编排、A2A 与 AG-UI 流式通信、上下文裁剪、工具注册，以及人工介入工作流。</p></div>
+      <div><h3>AI 智能体工程</h3><p>分层多智能体编排、A2A 与 AG-UI 流式通信、HITL 续轮、上下文治理，以及可恢复的长任务执行。</p></div>
       <div class="tech-tags"><span>智能体</span><span>A2A</span><span>AG-UI</span><span>LLM 工程</span></div>
     </article>
     <article class="expertise-row" data-reveal>
