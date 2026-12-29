@@ -1,14 +1,11 @@
 ---
-layout: archive
-title: "项目"
+layout: default
+title: 项目
+section: work
 permalink: /portfolio/
-author_profile: true
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<section class="directory">
+  <h1>项目</h1>
+  <p>我做过的三个后端项目。每篇都附了架构图，记录实现时遇到的问题和取舍。</p>
+  {% include projects.html %}
+</section>

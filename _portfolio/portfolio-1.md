@@ -1,39 +1,37 @@
 ---
-title: "营销活动多智能体平台"
-excerpt: "采用 Runtime、Supervisor、Specialist 与 Domain Skill 四层架构，将自然语言需求转化为可澄清、可确认、可恢复的营销活动执行流程。"
-collection: portfolio
-permalink: /portfolio/agenthub/
+title: 多智能体任务编排
+excerpt: 在 AG-UI 与 A2A 之间传递任务状态，支持流式输出、人工确认和断线续接。
+permalink: /portfolio/agent-orchestration/
+order: 2
+cv: 将协议转换、任务恢复和鉴权封装成 Go 库。通过状态机解析分段消息，区分正文结束、等待输入和任务完成。
+art: folder
+tools: Go · A2A · SSE
+stack: Go / Google ADK / AG-UI / A2A / SSE
+flow_title: 任务分发与事件回传
+flow_mode: exchange
+flow:
+  - {name: 前端, detail: 消息与交互, via: AG-UI}
+  - {name: 调度 Agent, detail: 分派任务, via: A2A}
+  - {name: 专用 Agent, detail: 参数与规则校验, via: SSE, reverse: true}
+  - {name: 执行服务, detail: 返回进度与结果}
+intro: 我负责把已有的流式服务接入多智能体系统。前端按消息渲染内容，调度层按任务分配工作，执行服务则持续推送进度。这三层对“结束”的定义不同，一条消息输出完毕时，任务可能还在等用户确认。
 ---
+## 事件转换需要保留上下文
 
-这是一个面向复杂营销活动配置场景的多智能体协作平台。系统以统一对话入口承接用户需求，经由 Supervisor 完成意图识别与需求澄清，再将任务交给领域 Specialist 和可版本化 Skill 执行。
+上游把文本和结构化卡片放在同一条 SSE 流里，卡片的起止标记可能分散在相邻的数据块中。逐块转发会把半截标记显示成正文，也可能让一张卡片出现两次。
 
-## 架构设计
+我在 Go 适配层用状态机跟踪当前消息，暂存尚未匹配完整的标记。解析出完整卡片后，先关闭当前文本消息，再单独发出结构化事件。适配层把同一份事件分别转换成 AG-UI 消息和 A2A 任务状态。
 
-平台采用四层职责划分：
+## 挂起与恢复原任务
 
-1. **通用 Runtime：** 提供模型、会话、工具、Skill、工作流、上下文治理和遥测等基础能力。
-2. **Supervisor 调度层：** 负责意图路由、需求澄清、计划确认、多专家执行与结果聚合。
-3. **领域 Specialist：** 承接营销活动配置、页面设计和交付等垂直任务。
-4. **Domain Skill：** 以 Markdown 与脚本沉淀领域知识、执行约束和外部系统操作流程。
+需要用户确认时，专用 Agent 挂起当前调用，调度层保留任务编号和待恢复的调用编号。前端收到确认请求后展示交互组件。用户回复时，适配层根据这两个编号找到原调用，继续执行。用户提出修改意见时，系统把它作为新的输入处理，避免误触发确认。
 
-层间使用 A2A 协议管理任务生命周期，面向前端使用 AG-UI SSE 传递文本、状态卡片与工具交互事件。
+## 连接中断后的状态校准
 
-## 关键工程问题
+排查一次长任务超时时，我发现前端已经显示失败，执行服务却还在运行。原因是连接空闲超时，客户端把流结束当成了任务结束。
 
-- **跨协议事件语义：** 对齐 AG-UI、Agent 事件、A2A 任务与上游 SSE 的 partial、final、input-required 和 completed 状态。
-- **人机协同：** 将澄清、计划确认、表单选择和重试统一建模为可挂起、可续轮的 HITL 状态。
-- **长任务恢复：** 传输断开时优先使用订阅重连恢复实时流，并以消息轮询作为兜底；页面刷新后复用既有任务，而不是重新创建任务。
-- **确定性控制点：** 在任务转交、终态判定和交付终点使用规则约束，降低模型偶发偏离流程造成的状态错误。
-- **领域知识工程：** 将活动配置经验拆为独立 Skill，通过阶段化状态文件与显式终点提升流程的可审计性和可演进性。
+现在，客户端重连时先按原任务编号查询状态。仍在执行的任务重新订阅事件，已完成的任务直接读取结果。如果订阅暂时不可用，就轮询历史消息，并用服务端快照校准本地进度。
 
-## 当前边界
+我把这套协议转换、鉴权和恢复逻辑抽成独立的 Go 库。接入方可以直接调用，也可以通过 ADK 适配器或运行时插件接入。
 
-项目已形成主要代码链路与开发联调资产，覆盖需求澄清、活动配置、体验环境交付和说明书生成。正式审批、生产发布、完整监控告警和大规模生产验证不在当前公开能力范围内。
-
-## 延伸阅读
-
-- [从工具调用到领域 Skill：让智能体能力可复用、可治理](/posts/2025/04/agent-domain-skill-design/)
-- [AG-UI 与 A2A 之间：多智能体流式事件如何保持语义一致](/posts/2026/05/agui-a2a-event-semantics/)
-- [可恢复的长任务：SSE 断流、页面刷新与双路径恢复](/posts/2026/06/recoverable-long-running-agent-task/)
-
-<div class="tech-tags"><span>Go</span><span>tRPC-Go</span><span>ADK-Go</span><span>A2A</span><span>AG-UI</span><span>SSE</span><span>HITL</span><span>OpenTelemetry</span></div>
+延伸阅读 · [长任务断流后如何恢复](/posts/2026/06/recoverable-long-running-agent-task/) · [AG-UI 与 A2A 的事件处理](/posts/2026/05/agui-a2a-event-semantics/)

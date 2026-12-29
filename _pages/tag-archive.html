@@ -1,17 +1,15 @@
 ---
-layout: archive
+layout: default
 permalink: /tags/
-title: "按标签浏览"
-author_profile: true
+section: notes
+title: 按标签浏览
 ---
-
-{% include base_path %}
-{% include group-by-array collection=site.posts field="tags" %}
-
-{% for tag in group_names %}
-  {% assign posts = group_items[forloop.index0] %}
-  <h2 id="{{ tag | slugify }}" class="archive__subtitle">{{ tag }}</h2>
-  {% for post in posts %}
-    {% include archive-single.html %}
+<section class="directory">
+  <a class="back" href="/year-archive/">{% include icon.html name="back" %}笔记</a>
+  <h1>按标签浏览</h1>
+  {% assign tags = site.tags | sort %}
+  {% for tag in tags %}
+    <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+    {% for post in tag[1] %}{% include note.html %}{% endfor %}
   {% endfor %}
-{% endfor %}
+</section>

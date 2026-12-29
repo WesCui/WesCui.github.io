@@ -1,0 +1,26 @@
+{% assign installments = site.posts | where: "series", page.series | reverse %}
+{% for entry in installments %}
+  {% if entry.url == page.url %}
+    {% assign number = forloop.index %}
+    {% assign previous_index = number | minus: 2 %}
+    {% unless forloop.first %}{% assign older = installments[previous_index] %}{% endunless %}
+    {% unless forloop.last %}{% assign newer = installments[number] %}{% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<nav class="series" aria-label="{{ site.data.notebooks[page.series] }}系列">
+  <details>
+    <summary>{{ site.data.notebooks[page.series] }} · 第 {{ number }} 篇，共 {{ installments.size }} 篇</summary>
+    <ol>
+      {% for entry in installments %}
+      <li><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title | escape }}</a></li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% if older %}
+  <a class="note" rel="prev" href="{{ older.url }}"><small>上一篇</small><span>{{ older.title | escape }}</span></a>
+  {% endif %}
+  {% if newer %}
+  <a class="note" rel="next" href="{{ newer.url }}"><small>下一篇</small><span>{{ newer.title | escape }}</span></a>
+  {% endif %}
+</nav>

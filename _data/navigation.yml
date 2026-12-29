@@ -1,12 +1,5 @@
-# 主导航
 main:
-  - title: "首页"
-    url: /
-  - title: "论文发表"
-    url: /publications/
-  - title: "项目"
-    url: /portfolio/
-  - title: "博客"
-    url: /year-archive/
-  - title: "简历"
-    url: /cv/
+  - {title: 首页, url: /, id: home}
+  - {title: 项目, url: /portfolio/, id: work}
+  - {title: 笔记, url: /year-archive/, id: notes}
+  - {title: 简历, url: /cv/, id: cv}

@@ -1,0 +1,40 @@
+{% assign diagram = site.data.figures[include.id] %}
+<figure class="tech-figure">
+  {% if diagram.type == 'sequence' %}
+  <div class="exchange">
+    <div class="participants">
+      {% for name in diagram.names %}<strong>{{ name | escape }}</strong>{% endfor %}
+    </div>
+    {% for step in diagram.steps %}
+    {% assign from = step[0] | minus: 1 %}
+    {% assign to = step[1] | minus: 1 %}
+    {% assign start = step[0] | at_most: step[1] | times: 2 %}
+    {% assign end = step[0] | at_least: step[1] | times: 2 %}
+    <div class="moment">
+      <div class="message{% if from > to %} reply{% endif %}{% if step[3] %} key-step{% endif %}"
+           style="grid-column:{{ start }}/{{ end }}">
+        <span class="sr-tech">{{ diagram.names[from] }} 发给 {{ diagram.names[to] }}，</span><span>{{ step[2] | escape }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% elsif diagram.type == 'fork' %}
+  <div class="pipeline">
+    {% for node in diagram.nodes %}
+    {% if forloop.index == 2 or forloop.index == 4 %}
+    <svg class="junction{% if forloop.index == 4 %} merge{% endif %}" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M200 0V14 M100 32V14H300V32"/>
+    </svg>
+    {% endif %}
+    <div class="component"><strong>{{ node[0] | escape }}</strong><span>{{ node[1] | escape }}</span></div>
+    {% endfor %}
+  </div>
+  {% elsif diagram.type == 'bars' %}
+  <div class="measurements">
+    {% for item in diagram.values %}
+    <div><span>{{ item[0] | escape }}</span><i aria-hidden="true" style="--size:{{ item[1] | times: 100.0 | divided_by: diagram.max }}%"></i><b>{{ item[1] }}</b></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <figcaption>图 {{ include.n }}　{{ diagram.caption | escape }}</figcaption>
+</figure>
